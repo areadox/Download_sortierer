@@ -98,3 +98,9 @@ Prüfintervall, Dateien am Stück + Pause, Staffel-Ordner und die Zuordnung Date
 - `make_icon.py` – erzeugt `icon.ico` für die .exe
 - `updater.py` – Update-Suche und Selbst-Austausch der .exe
 - `version.py` – Versionsnummer (erhöhen = neues Release)
+
+## Lizenz
+
+Copyright (C) 2026 areadox
+
+Download-Sortierer ist freie Software: Sie dürfen es unter den Bedingungen der **GNU General Public License, Version 3** oder (nach Ihrer Wahl) jeder späteren Version weitergeben und verändern – auch gewerblich. Wer eine veränderte Version weitergibt, muss deren Quellcode ebenfalls unter der GPL offenlegen. Download-Sortierer wird ohne jede Gewährleistung bereitgestellt. Den vollständigen Text finden Sie in [LICENSE](LICENSE).
