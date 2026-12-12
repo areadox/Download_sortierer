@@ -5,4 +5,4 @@ Erhöhen und auf main pushen -> GitHub baut die .exe und erstellt ein Release v<
 __version__ = "1.2.0"
 
 # GitHub-Repository, in dem nach Updates gesucht wird
-GITHUB_REPO = "areadox/downlaod_sortierer"
+GITHUB_REPO = "areadox/Download_sortierer"

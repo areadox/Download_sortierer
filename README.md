@@ -65,7 +65,7 @@ Unter Windows startet `pythonw app.py` ohne schwarzes Konsolenfenster. Für den 
 
 ## Als .exe
 
-**Fertige .exe herunterladen:** unter [Releases](https://github.com/areadox/downlaod_sortierer/releases/latest)
+**Fertige .exe herunterladen:** unter [Releases](https://github.com/areadox/Download_sortierer/releases/latest)
 `Download-Sortierer.exe` laden. Sie läuft ohne Python; `settings.json` wird neben der .exe gespeichert.
 
 Die .exe wird automatisch von GitHub Actions gebaut (`.github/workflows/build.yml`):
