@@ -111,6 +111,10 @@ check interval, files at a time + pause, season folders and the mapping of file 
 - `updater.py` – update check and self-replacement of the .exe
 - `version.py` – version number (increase = new release)
 
+## Support
+
+If the program helps you, I'd appreciate a coffee: [ko-fi.com/areadox](https://ko-fi.com/areadox) – voluntary, no strings attached.
+
 ## Licence
 
 Copyright (C) 2026 areadox
