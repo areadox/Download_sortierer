@@ -1,5 +1,7 @@
 # Download-Sortierer
 
+🇩🇪 Deutsch · [🇬🇧 English](README.en.md)
+
 Kleines Python-Programm mit Oberfläche, das den Download-Ordner überwacht und automatisch aufräumt.
 
 - **Normale Dateien** (Bilder, Dokumente, Tabellen, Archive, …) landen nach Endung in Unterordnern des Zielordners.
