@@ -4,6 +4,8 @@ import re
 import shutil
 import time
 
+from sprache import t
+
 # Endungen von Downloads, die noch laufen -> nie anfassen
 INCOMPLETE_EXTENSIONS = {"crdownload", "part", "partial", "download", "tmp", "opdownload", "!ut", "aria2"}
 
@@ -151,7 +153,7 @@ def _is_ready(path, cfg):
 
 # Eigene Programmdateien, die nie verschoben werden dürfen
 _OWN_FILES = {"settings.json", "app.py", "sorter.py", "settings.py", "updater.py", "version.py",
-              "tray.py", "make_icon.py", "build_exe.bat", "requirements.txt", "readme.md", "icon.ico"}
+              "tray.py", "sprache.py", "make_icon.py", "build_exe.bat", "requirements.txt", "readme.md", "readme.en.md", "icon.ico"}
 
 
 def _protected(path, cfg):
@@ -189,7 +191,7 @@ def safe_move(src, dest):
     shutil.copy2(src, dest)
     if os.path.getsize(dest) != size:
         os.remove(dest)
-        raise OSError("Kopie unvollständig, Original bleibt liegen")
+        raise OSError(t("Kopie unvollständig, Original bleibt liegen", "Copy incomplete, the original stays in place"))
     os.remove(src)
 
 
@@ -205,7 +207,7 @@ def run_once(cfg, log=print, processed=None, should_stop=lambda: False):
     """
     src = cfg["watch_folder"]
     if not os.path.isdir(src):
-        log(f"Überwachter Ordner existiert nicht: {src}")
+        log(t(f"Überwachter Ordner existiert nicht: {src}", f"Watched folder does not exist: {src}"))
         return 0
     copy = cfg.get("mode") == "copy"
     batch_size = max(1, int(cfg.get("batch_size", 3)))
@@ -223,7 +225,7 @@ def run_once(cfg, log=print, processed=None, should_stop=lambda: False):
         if not _is_ready(path, cfg):
             if path not in _reported_waiting:
                 _reported_waiting.add(path)
-                log(f"Wartet noch (Download läuft oder gerade erst geändert): {file}")
+                log(t(f"Wartet noch (Download läuft oder gerade erst geändert): {file}", f"Still waiting (download running or just changed): {file}"))
             continue
         _reported_waiting.discard(path)
         if copy and processed is not None:
@@ -233,7 +235,7 @@ def run_once(cfg, log=print, processed=None, should_stop=lambda: False):
 
         # Nach jeweils batch_size Dateien kurz Pause machen
         if in_batch >= batch_size:
-            log(f"{batch_size} Dateien erledigt, warte {pause} Sek. …")
+            log(t(f"{batch_size} Dateien erledigt, warte {pause} Sek. …", f"{batch_size} files done, waiting {pause} sec. …"))
             for _ in range(pause * 10):
                 if should_stop():
                     return done
@@ -247,14 +249,14 @@ def run_once(cfg, log=print, processed=None, should_stop=lambda: False):
                 shutil.copy2(path, dest)
                 if processed is not None:
                     processed.add(key)
-                log(f"Kopiert: {file}  →  {dest}")
+                log(t(f"Kopiert: {file}  →  {dest}", f"Copied: {file}  →  {dest}"))
             else:
                 safe_move(path, dest)
-                log(f"Verschoben: {file}  →  {dest}")
+                log(t(f"Verschoben: {file}  →  {dest}", f"Moved: {file}  →  {dest}"))
             done += 1
             in_batch += 1
         except PermissionError:
-            log(f"Noch in Benutzung, später nochmal: {file}")
+            log(t(f"Noch in Benutzung, später nochmal: {file}", f"Still in use, trying again later: {file}"))
         except OSError as e:
-            log(f"Fehler bei {file}: {e}")
+            log(t(f"Fehler bei {file}: {e}", f"Error with {file}: {e}"))
     return done

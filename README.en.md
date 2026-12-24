@@ -6,14 +6,14 @@ A small Python program with a graphical interface that watches the download fold
 
 - **Normal files** (images, documents, spreadsheets, archives, …) go into subfolders of the target folder by file extension.
 - **Videos** are detected, renamed and sorted:
-  - series → `Serien/Dark/Staffel 01/Dark S01E03.mp4`
-  - films → `Filme/Inception (2010)/Inception (2010).mkv`
+  - series → `Series/Dark/Season 01/Dark S01E03.mp4`
+  - films → `Films/Inception (2010)/Inception (2010).mkv`
 - Unfinished downloads (`.crdownload`, `.part`, …) and files that are still being written are left alone.
 - Only a few files are moved at a time (default: 3); each one is first copied completely
   and verified, followed by a short pause (default: 5 sec.). Both can be configured.
 - If a file already exists, ` (2)` is appended – nothing is ever overwritten.
 
-Labels in the program are German; they are given here with a translation where needed.
+The interface is available in German and English (see [Language](#language)).
 
 ## Recognised video names
 
@@ -26,28 +26,35 @@ Labels in the program are German; they are given here with a translation where n
 | `Inception.2010.1080p.BluRay.x264.mkv` | film `Inception (2010)` |
 
 Everything else with a video extension is filed as a film under its cleaned-up name.
-The program has a **preview** (*Vorschau*) where you can type a file name to see its destination.
+The program has a **preview** where you can type a file name to see its destination.
 
 ## Season folders
 
-You choose the names of the season subfolders under “Staffel-Ordner” (season folders) or type your own.
+You choose the names of the season subfolders under “Season folders” or type your own.
 The pattern is an example for season 1 – the number is replaced by the season number, and its length
 determines the number of digits:
 
 | Pattern | Season 3 |
 |---|---|
-| `Staffel 01` (default) | `Staffel 03` |
+| `Staffel 01` (default in German) | `Staffel 03` |
 | `Staffel01` | `Staffel03` |
 | `S01` | `S03` |
+| `Season 01` (default in English) | `Season 03` |
 | `Season 1` | `Season 3` |
-| `Kein Unterordner` (no subfolder) | episodes are placed directly in the series folder |
+| `No subfolder` | episodes are placed directly in the series folder |
+
+## Language
+
+By default the interface follows the system language; change it under “Sprache / Language” and save.
+Existing folders and settings stay as they are. Only on the very first start without a `settings.json`
+are English folder names (`Images`, `Films`, `Season 01`, …) suggested on a non-German system.
 
 ## Tray icon
 
 The program can run as an icon in the notification area (next to the clock):
-- **Minimiert im Tray starten** (start minimised in the tray) – no window appears at start, only the icon
-- **Schließen (X) / Minimieren** (close / minimise) sends the program to the tray instead of quitting it
-- **Mit Windows starten** (start with Windows) – adds the program to the Windows autostart (starts in the tray)
+- **Start minimised in the tray** – no window appears at start, only the icon
+- **Close (X) and minimise** sends the program to the tray instead of quitting it
+- **Start with Windows** – adds the program to the Windows autostart (starts in the tray)
 
 Double-clicking the icon opens the window, right-clicking shows the menu (start/stop watching,
 tidy up now, check for updates, quit). The dot in the icon is green while watching is active.
@@ -65,7 +72,7 @@ python app.py --once   # tidy up once, without a window (e.g. for the Task Sched
 ```
 
 On Windows, `pythonw app.py` starts without a black console window. For autostart, tick
-“Mit Windows starten” and “Überwachung beim Programmstart automatisch starten” (start watching automatically at program start) in the program.
+“Start with Windows” and “Start watching automatically at program start” in the program.
 
 ## As an .exe
 
@@ -83,7 +90,7 @@ You can still build it yourself with `build_exe.bat`.
 
 ## Updates
 
-The program looks for a newer release on GitHub at start (can be turned off) and via the button “Nach Updates suchen” (check for updates).
+The program looks for a newer release on GitHub at start (can be turned off) and via the button “Check for updates”.
 As an .exe it downloads the new version on request, replaces itself and restarts.
 Your settings are kept.
 
@@ -91,7 +98,7 @@ Your settings are kept.
 
 Everything is configured in the window and saved in `settings.json`:
 watched folder, target folders for files / films / series, move or copy,
-check interval, files at a time + pause, season folders and the mapping of file extension → folder (tab “Dateitypen” (file types)).
+check interval, files at a time + pause, season folders and the mapping of file extension → folder (tab “File types”).
 
 ## Files
 
@@ -99,6 +106,7 @@ check interval, files at a time + pause, season folders and the mapping of file 
 - `sorter.py` – detection and sorting logic
 - `settings.py` – defaults, loading/saving
 - `tray.py` – tray icon, menu and Windows autostart
+- `sprache.py` – language selection (German/English)
 - `make_icon.py` – creates `icon.ico` for the .exe
 - `updater.py` – update check and self-replacement of the .exe
 - `version.py` – version number (increase = new release)

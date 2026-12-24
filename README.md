@@ -40,6 +40,13 @@ bestimmt die Stellenzahl:
 | `Season 1` | `Season 3` |
 | `Kein Unterordner` | Folgen liegen direkt im Serienordner |
 
+## Sprache
+
+Die Oberfläche gibt es auf Deutsch und Englisch. Voreingestellt richtet sie sich nach der Systemsprache;
+umstellen geht unter „Sprache / Language“ mit anschließendem Speichern. Bestehende Ordner und Einstellungen
+bleiben dabei, wie sie sind. Nur beim allerersten Start ohne `settings.json` werden auf einem nicht deutschen
+System englische Ordnernamen (`Images`, `Films`, `Season 01`, …) vorgeschlagen.
+
 ## Tray-Icon
 
 Das Programm kann als Icon im Infobereich (neben der Uhr) laufen:
@@ -97,6 +104,7 @@ Prüfintervall, Dateien am Stück + Pause, Staffel-Ordner und die Zuordnung Date
 - `sorter.py` – Erkennung und Sortierlogik
 - `settings.py` – Standardwerte, Laden/Speichern
 - `tray.py` – Tray-Icon, Menü und Windows-Autostart
+- `sprache.py` – Texte Deutsch/Englisch
 - `make_icon.py` – erzeugt `icon.ico` für die .exe
 - `updater.py` – Update-Suche und Selbst-Austausch der .exe
 - `version.py` – Versionsnummer (erhöhen = neues Release)

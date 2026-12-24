@@ -7,6 +7,7 @@ import sys
 import tempfile
 import urllib.request
 
+from sprache import t
 from version import GITHUB_REPO, __version__
 
 API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
@@ -61,7 +62,7 @@ def download(url, progress=None):
             if progress and total:
                 progress(done * 100 // total)
     if os.path.getsize(target) < 100 * 1024:
-        raise OSError("Download unvollständig")
+        raise OSError(t("Download unvollständig", "Download incomplete"))
     return target
 
 
@@ -85,7 +86,7 @@ set /a tries+=1
 move /y "{new_exe}" "{current}" >nul 2>&1
 if errorlevel 1 (
     if %tries% lss 30 goto warten
-    echo Update fehlgeschlagen. Die neue Version liegt unter "{new_exe}".
+    echo {t("Update fehlgeschlagen. Die neue Version liegt unter", "Update failed. The new version is at")} "{new_exe}".
     pause
     exit /b 1
 )

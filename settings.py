@@ -3,6 +3,8 @@ import json
 import os
 import sys
 
+import sprache
+
 # Als .exe (PyInstaller) liegt __file__ in einem Temp-Ordner -> Ordner der .exe nehmen
 if getattr(sys, "frozen", False):
     APP_DIR = os.path.dirname(os.path.abspath(sys.executable))
@@ -34,7 +36,15 @@ DEFAULT_FILE_TYPE_MAP = {
 
 DEFAULT_VIDEO_EXTENSIONS = ["mp4", "mkv", "avi", "mov", "wmv", "webm", "m4v", "flv"]
 
+# Ordnernamen für die Ersteinrichtung mit englischer Oberfläche
+_ENGLISH_FOLDERS = {
+    "Bilder": "Images", "Dokumente": "Documents", "Tabellen": "Spreadsheets",
+    "Praesentationen": "Presentations", "Archive": "Archives", "Programme": "Programs",
+}
+
 DEFAULTS = {
+    # Sprache der Oberfläche: "auto" (Systemsprache), "de" oder "en"
+    "language": "auto",
     # Ordner, der überwacht wird
     "watch_folder": os.path.join(os.path.expanduser("~"), "Downloads"),
     # Zielordner für normale Dateien (Bilder, Dokumente, ...)
@@ -72,6 +82,20 @@ DEFAULTS = {
 }
 
 
+def _english_defaults():
+    """Englische Ordnernamen. Gilt nur, solange es noch keine settings.json gibt;
+    bestehende Einstellungen und Ordner werden bei einem Sprachwechsel nie umbenannt."""
+    home = os.path.expanduser("~")
+    return {
+        "target_folder": os.path.join(home, "Downloads", "Sorted"),
+        "movies_folder": os.path.join(home, "Videos", "Films"),
+        "series_folder": os.path.join(home, "Videos", "Series"),
+        "other_name": "Other",
+        "season_folder_format": "Season 01",
+        "file_type_map": {k: _ENGLISH_FOLDERS.get(v, v) for k, v in DEFAULT_FILE_TYPE_MAP.items()},
+    }
+
+
 def load():
     data = dict(DEFAULTS)
     if os.path.isfile(SETTINGS_FILE):
@@ -79,7 +103,11 @@ def load():
             with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
                 data.update(json.load(f))
         except (OSError, ValueError) as e:
-            print(f"settings.json konnte nicht gelesen werden ({e}), nutze Standardwerte")
+            print(f"settings.json konnte nicht gelesen werden ({e}), nutze Standardwerte / "
+                  "settings.json could not be read, using defaults")
+    elif sprache.is_english():
+        data.update(_english_defaults())
+    sprache.set_language(data["language"])
     return data
 
 

@@ -2,6 +2,8 @@
 import os
 import sys
 
+from sprache import t
+
 try:
     import pystray
     from PIL import Image, ImageDraw
@@ -33,15 +35,18 @@ class Tray:
     def __init__(self, app):
         self.app = app
         call = lambda fn: (lambda icon, item: app.after(0, fn))  # noqa: E731
+        # Texte als Funktion, damit das Menü nach einem Sprachwechsel stimmt
+        text = lambda de, en: (lambda item: t(de, en))  # noqa: E731
         menu = pystray.Menu(
-            pystray.MenuItem("Fenster öffnen", call(app.show_window), default=True),
+            pystray.MenuItem(text("Fenster öffnen", "Open window"), call(app.show_window), default=True),
             pystray.MenuItem(
-                lambda item: "Überwachung stoppen" if app.watcher else "Überwachung starten",
+                lambda item: t("Überwachung stoppen", "Stop watching") if app.watcher
+                else t("Überwachung starten", "Start watching"),
                 call(app.toggle_watch)),
-            pystray.MenuItem("Jetzt einmal aufräumen", call(app.run_now)),
-            pystray.MenuItem("Nach Updates suchen", call(lambda: app.check_updates(silent=False))),
+            pystray.MenuItem(text("Jetzt einmal aufräumen", "Tidy up once now"), call(app.run_now)),
+            pystray.MenuItem(text("Nach Updates suchen", "Check for updates"), call(lambda: app.check_updates(silent=False))),
             pystray.Menu.SEPARATOR,
-            pystray.MenuItem("Beenden", call(app.quit_app)),
+            pystray.MenuItem(text("Beenden", "Quit"), call(app.quit_app)),
         )
         self.icon = pystray.Icon("Download-Sortierer", make_image(False), "Download-Sortierer", menu)
         self.icon.run_detached()
