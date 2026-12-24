@@ -109,6 +109,10 @@ Prüfintervall, Dateien am Stück + Pause, Staffel-Ordner und die Zuordnung Date
 - `updater.py` – Update-Suche und Selbst-Austausch der .exe
 - `version.py` – Versionsnummer (erhöhen = neues Release)
 
+## Unterstützen
+
+Wenn Ihnen das Programm hilft, freue ich mich über einen Kaffee: [ko-fi.com/areadox](https://ko-fi.com/areadox) – freiwillig und ohne Gegenleistung.
+
 ## Lizenz
 
 Copyright (C) 2026 areadox
